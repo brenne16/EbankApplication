@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "ebank API (ANINF)",
+    "description": "Collection Postman pour le service e-banking ga.aninf.ebank.\n\nContrôleurs couverts : AccountRestController, CustomerRestController, OperationRestController.\n\nVariable {{baseUrl}} = http://localhost:8888\n\nAdapte les valeurs d'enum (Currency, Gender, OperationType) à celles réellement définies dans ton code.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8888",
+      "type": "string"
+    },
+    {
+      "key": "accountId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "customerId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "operationId",
+      "value": "00000000-0000-0000-0000-000000000000",
+      "type": "string"
+    },
+    {
+      "key": "accountNumber",
+      "value": "12345678901",
+      "type": "string"
+    },
+    {
+      "key": "operationReference",
+      "value": "OP-3F2A9C1B7E4D4A8F",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Brody\",\n  \"lastname\": \"Mounanga\",\n  \"dateOfBirth\": \"1995-05-20\",\n  \"placeOfBirth\": \"Libreville\",\n  \"nationality\": \"Gabonaise\",\n  \"email\": \"brody@example.ga\",\n  \"gender\": \"MALE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers"]
+            },
+            "description": "Crée un client. Renvoie 201 Created."
+          }
+        },
+        {
+          "name": "Update customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Brody\",\n  \"lastname\": \"Mounanga Bouka\",\n  \"dateOfBirth\": \"1994-01-22\",\n  \"placeOfBirth\": \"Libreville\",\n  \"nationality\": \"Gabonaise\",\n  \"email\": \"brody.mounanga@aninf.ga\",\n  \"gender\": \"M\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/{{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "{{customerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get customer by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/{{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "{{customerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get customer by account number",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers/account/{{accountNumber}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers", "account", "{{accountNumber}}"]
+            }
+          }
+        },
+        {
+          "name": "Get customers (paginated)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/customers?keyword=&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "customers"],
+              "query": [
+                { "key": "keyword", "value": "" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Create account",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currency\": \"XAF\",\n  \"customerId\": \"{{customerId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts"]
+            },
+            "description": "Crée un compte pour un client existant. Renvoie 201 Created."
+          }
+        },
+        {
+          "name": "Get account by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{accountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "{{accountId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get account by number",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/number/{{accountNumber}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "number", "{{accountNumber}}"]
+            }
+          }
+        },
+        {
+          "name": "Get account by customer id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/customer/{{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "customer", "{{customerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Activate account",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{accountId}}/activate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "{{accountId}}", "activate"]
+            }
+          }
+        },
+        {
+          "name": "Deactivate account",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{accountId}}/deactivate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "accounts", "{{accountId}}", "deactivate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operations",
+      "item": [
+        {
+          "name": "Create operation",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"{{accountId}}\",\n  \"currency\": \"XAF\",\n  \"amount\": 15000.00,\n  \"type\": \"CREDIT\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/operations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "operations"]
+            },
+            "description": "Crée une opération (CREDIT ou DEBIT) sur un compte. Renvoie 201 Created."
+          }
+        },
+        {
+          "name": "Get operation by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/operations/{{operationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "operations", "{{operationId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get operation by reference",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/operations/reference/{{operationReference}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "operations", "reference", "{{operationReference}}"]
+            }
+          }
+        },
+        {
+          "name": "Get operations by account (paginated)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/operations?accountId={{accountId}}&page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "operations"],
+              "query": [
+                { "key": "accountId", "value": "{{accountId}}" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

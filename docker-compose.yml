@@ -1,0 +1,51 @@
+name: ebank
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      POSTGRES_DB: ebank
+      POSTGRES_USER: ebank
+      POSTGRES_PASSWORD: ebank
+    ports:
+      - "5454:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./init-db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ebank -d ebank"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - aninf
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: keycloak
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_DB:  postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/ebank
+      KC_DB_USERNAME:  ebank
+      KC_DB_PASSWORD:  ebank
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - aninf
+
+volumes:
+  postgres-data:
+
+networks:
+  aninf:
+    name: aninf
+    driver: bridge
