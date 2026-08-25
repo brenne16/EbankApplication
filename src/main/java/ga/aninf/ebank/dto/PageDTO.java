@@ -46,6 +46,12 @@ public class PageDTO<T> {
         this.content = List.of();
     }
 
+    public PageDTO(List<UserResponseDTO> content, int number, int size, long totalElements, int totalPages) {
+    }
+
+    public PageDTO(List<RoleResponseDTO> content, int number, int size, long totalElements) {
+    }
+
     public int getTotalPages() {
         return totalPages;
     }
